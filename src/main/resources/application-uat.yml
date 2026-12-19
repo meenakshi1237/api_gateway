@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: api_gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: user-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/v1/user/**, /api/v1/auth/**, /api/v1/admin/role/**, /api/v1/verification/**
+
+            - id: notification-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/v1/email/**
+
+
+
+server:
+  port: 8080
+
+servora:
+  security:
+    internal-api-key: A0P!K#Y@0Rhty@
